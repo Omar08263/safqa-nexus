@@ -18,10 +18,10 @@
   "arena": {
     "contestants": [
       {
-        "id": "github-llama",
+        "id": "github-openai-mini",
         "provider": "github",
         "baseUrl": "https://models.github.ai/inference",
-        "model": "meta/Llama-3.3-70B-Instruct",
+        "model": "openai/gpt-4o-mini",
         "envKey": "GITHUB_TOKEN"
       },
       {

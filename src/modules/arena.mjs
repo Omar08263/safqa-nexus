@@ -4,12 +4,15 @@ import { loadConfig } from '../bridge/safqa-hub.mjs';
 
 async function callOpenAiCompat({ baseUrl, model, apiKey, system, prompt }) {
   const t0 = Date.now();
+  const isGh = baseUrl.includes('models.github.ai');
+  const headers = {
+    'content-type': 'application/json',
+    authorization: `Bearer ${apiKey}`,
+    ...(isGh ? { accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' } : {}),
+  };
   const res = await fetch(`${baseUrl.replace(/\/+$/, '')}/chat/completions`, {
     method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      authorization: `Bearer ${apiKey}`,
-    },
+    headers,
     body: JSON.stringify({
       model,
       temperature: 0.2,
@@ -22,9 +25,13 @@ async function callOpenAiCompat({ baseUrl, model, apiKey, system, prompt }) {
     signal: AbortSignal.timeout(30_000),
   });
   const ms = Date.now() - t0;
-  if (!res.ok) return { ok: false, ms, error: `HTTP ${res.status}`, text: '' };
+  if (!res.ok) {
+    const errBody = await res.text().catch(() => '');
+    return { ok: false, ms, error: `HTTP ${res.status} ${errBody.slice(0, 100)}`.trim(), text: '' };
+  }
   const j = await res.json().catch(() => null);
-  const text = String(j?.choices?.[0]?.message?.content ?? '').trim();
+  const msg = j?.choices?.[0]?.message;
+  const text = String(msg?.content ?? msg?.reasoning_content ?? '').trim();
   return { ok: Boolean(text), ms, text, error: text ? null : 'empty_response' };
 }
 
