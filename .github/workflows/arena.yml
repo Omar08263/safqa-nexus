@@ -1,0 +1,26 @@
+name: Multi-Model Blind Arena
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: 'Prompt or analysis task for the 3 free open-weight models'
+        required: true
+        default: 'Audit Egyptian electronics deal trends and suggest 3 high-impact SEO pages for Safqa.'
+permissions:
+  contents: read
+  models: read
+jobs:
+  arena:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Multi-Model Blind Arena
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node src/cli.mjs arena "${{ inputs.prompt }}"

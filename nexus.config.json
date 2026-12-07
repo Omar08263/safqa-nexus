@@ -1,0 +1,43 @@
+{
+  "name": "Safqa Nexus Foundry",
+  "version": "1.0.0",
+  "siteUrl": "https://safqaeg.pages.dev",
+  "apiBaseUrl": "https://safqa-api.safqaeg.workers.dev",
+  "hubUrl": "https://safqa-admin.pages.dev/#/hub",
+  "mcpEndpoint": "https://safqa-api.safqaeg.workers.dev/mcp",
+  "a2aEndpoint": "https://safqa-api.safqaeg.workers.dev/a2a",
+  "a2aCardUrl": "https://safqa-api.safqaeg.workers.dev/.well-known/agent.json",
+  "ghostShopper": {
+    "routes": ["/", "/hot", "/drops", "/stores", "/search?q=iphone"],
+    "queries": ["ايفون 16", "غسالة فريش", "لابتوب تحت 20000"],
+    "viewports": [
+      { "name": "mobile-rtl", "width": 390, "height": 844, "isMobile": true },
+      { "name": "desktop-rtl", "width": 1280, "height": 800, "isMobile": false }
+    ]
+  },
+  "arena": {
+    "contestants": [
+      {
+        "id": "github-deepseek",
+        "provider": "github",
+        "baseUrl": "https://models.github.ai/inference",
+        "model": "deepseek/DeepSeek-R1",
+        "envKey": "GITHUB_TOKEN"
+      },
+      {
+        "id": "groq-qwen",
+        "provider": "groq",
+        "baseUrl": "https://api.groq.com/openai/v1",
+        "model": "qwen/qwen3-32b",
+        "envKey": "GROQ_API_KEY"
+      },
+      {
+        "id": "openrouter-gemma",
+        "provider": "openrouter",
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "model": "google/gemma-3-27b-it:free",
+        "envKey": "OPENROUTER_API_KEY"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+name: Visual Ghost-Shopper Swarm
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ghost-shopper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run Ghost-Shopper Swarm
+        env:
+          SAFQA_MCP_TOKEN: ${{ secrets.SAFQA_MCP_TOKEN }}
+        run: npm run ghost
+      - name: Upload visual evidence & report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghost-shopper-report
+          path: artifacts/ghost-shopper/
+          retention-days: 14
