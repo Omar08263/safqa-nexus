@@ -1,0 +1,11 @@
+{
+  "id": "pack-visual-qa",
+  "name": "Visual Ghost-Shopper RTL Auditor",
+  "arName": "حزمة المتسوّق الشبح البصري (موبايل RTL)",
+  "version": "1.0.0",
+  "protocol": "github-actions+mcp",
+  "cost": "$0/month",
+  "triggers": ["schedule:6h", "workflow_dispatch"],
+  "mcpTools": ["team_chat", "content_draft"],
+  "targetAgents": ["qa", "ux"]
+}

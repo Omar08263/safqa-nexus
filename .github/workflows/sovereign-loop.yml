@@ -1,0 +1,37 @@
+name: Sovereign OODA Control Loop
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      command:
+        description: 'Optional Arabic/English executive command (e.g. "شغّل صياد العروض وافحص الموقع وبلّغ")'
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  sovereign-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Sovereign OODA Cycle
+        env:
+          SAFQA_MCP_TOKEN: ${{ secrets.SAFQA_MCP_TOKEN }}
+        run: npm run sovereign
+      - name: Execute Optional Executive Command
+        if: ${{ inputs.command != '' }}
+        env:
+          SAFQA_MCP_TOKEN: ${{ secrets.SAFQA_MCP_TOKEN }}
+        run: node src/cli.mjs command "${{ inputs.command }}"
+      - name: Commit Git-Native Time-Travel State
+        run: |
+          git config user.name "Safqa Nexus OS"
+          git config user.email "nexus-bot@users.noreply.github.com"
+          git add state/latest.json state/timeline.json
+          git diff --cached --quiet || git commit -m "chore(state): OODA sovereign snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin main

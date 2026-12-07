@@ -1,0 +1,11 @@
+{
+  "id": "pack-egypt-commerce",
+  "name": "Egypt Commerce & Fake-Discount Hunter",
+  "arName": "حزمة تجارة مصر وكاشف الخصومات الوهمية",
+  "version": "1.0.0",
+  "protocol": "a2a+mcp",
+  "cost": "$0/month",
+  "triggers": ["schedule:2h", "event:price_drop_gt_25"],
+  "mcpTools": ["deals_hot", "stats_overview", "agents_run", "team_chat"],
+  "targetAgents": ["hunter", "auditor", "availability"]
+}

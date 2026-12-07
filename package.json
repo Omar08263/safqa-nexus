@@ -1,6 +1,6 @@
 {
   "name": "safqa-nexus",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Safqa Nexus OS — 100% Free Open-Source Multi-Agent Execution Foundry (A2A + MCP + Visual Ghost-Shopper + Multi-Model Arena) for Safqa Hub",
   "type": "module",
   "license": "MIT",
@@ -11,7 +11,10 @@
     "test": "node --test test/*.test.mjs",
     "discover": "node src/cli.mjs discover",
     "ghost": "node src/cli.mjs ghost",
-    "arena": "node src/cli.mjs arena"
+    "arena": "node src/cli.mjs arena",
+    "sovereign": "node src/cli.mjs sovereign",
+    "command": "node src/cli.mjs command",
+    "packs": "node src/cli.mjs packs"
   },
   "keywords": [
     "ai-agents",

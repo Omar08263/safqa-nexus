@@ -1,0 +1,11 @@
+{
+  "id": "pack-security-swe",
+  "name": "Autonomous Security & Multi-Model Arena",
+  "arName": "حزمة الأمان وحلبة التنافس للنماذج المجانية",
+  "version": "1.0.0",
+  "protocol": "a2a+github-models",
+  "cost": "$0/month",
+  "triggers": ["event:codeql_alert", "workflow_dispatch"],
+  "mcpTools": ["stats_overview", "team_chat", "agents_run"],
+  "targetAgents": ["security", "perf", "mudir"]
+}

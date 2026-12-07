@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { loadConfig, SafqaHubBridge } from '../src/bridge/safqa-hub.mjs';
 import { analyzePageSnapshot } from '../src/modules/ghost-shopper.mjs';
 import { scoreEntry } from '../src/modules/arena.mjs';
+import { diagnoseLiveEcosystem } from '../src/modules/adapter-healer.mjs';
+import { loadAgentPacks } from '../src/modules/federation-hub.mjs';
 
 test('nexus.config.json has valid Safqa URLs and 3 free arena contestants', () => {
   const cfg = loadConfig();
@@ -51,4 +53,28 @@ test('Multi-Model Arena scores fast valid JSON entries highest', () => {
   const fastValid = scoreEntry({ ok: true, ms: 1200, text: '{"status":"ok","summary":"valid json response with enough detail"}' }, { expectJson: true });
   const slowBad = scoreEntry({ ok: true, ms: 12000, text: 'not json at all but long enough text for scoring' }, { expectJson: true });
   assert.ok(fastValid > slowBad);
+});
+
+test('Self-Healing Surgeon computes health score and recommends specialist wakes', () => {
+  const healthy = diagnoseLiveEcosystem({
+    site: { apiOk: true, d1: { writePct: 18 }, products: 60000, stores: [{ slug: 'noon', products: 20000 }], homeBestCount: 9, homeSampleTitles: ['Samsung Galaxy A55'] },
+    hub: { connected: true },
+  });
+  assert.equal(healthy.score, 100);
+  assert.equal(healthy.status, 'optimal');
+
+  const degraded = diagnoseLiveEcosystem({
+    site: { apiOk: true, d1: { writePct: 88 }, products: 60000, stores: [{ slug: 'empty-shop', products: 0 }], homeBestCount: 2, homeSampleTitles: ['Book &#8211; Edition'] },
+    hub: { connected: true },
+  });
+  assert.ok(degraded.score < 80);
+  assert.ok(degraded.recommendedWakes.includes('perf'));
+  assert.ok(degraded.recommendedWakes.includes('availability'));
+  assert.ok(degraded.recommendedWakes.includes('hunter'));
+});
+
+test('Federation Hub loads all 3 pluggable Agent Packs cleanly', () => {
+  const packs = loadAgentPacks();
+  assert.equal(packs.length, 3);
+  assert.ok(packs.every((p) => p.cost === '$0/month'));
 });

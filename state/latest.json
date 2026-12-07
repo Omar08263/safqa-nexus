@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0",
+  "at": "2026-12-07T03:30:30.623Z",
+  "score": 83,
+  "status": "healthy",
+  "site": {
+    "url": "https://safqaeg.pages.dev",
+    "apiOk": true,
+    "db": "turso",
+    "aiAvailable": true,
+    "d1": {
+      "readPct": 0,
+      "writePct": 36.5,
+      "level": "ok"
+    },
+    "products": 61113,
+    "offers": 64500,
+    "storesCount": 29,
+    "homeBestCount": 9,
+    "homeNewestCount": 6,
+    "homeMaxDiscount": 81.9
+  },
+  "hub": {
+    "url": "https://safqa-admin.pages.dev/#/hub",
+    "connected": true
+  },
+  "findings": [
+    {
+      "id": "zero_product_stores",
+      "severity": "medium",
+      "area": "stores",
+      "detail": "3 store(s) have 0 products: elaraby, azzam, homzmart",
+      "wake": [
+        "availability"
+      ]
+    },
+    {
+      "id": "dirty_html_titles",
+      "severity": "low",
+      "area": "homepage",
+      "detail": "2 homepage title(s) contain raw HTML entities (redeploy safqa-api Worker to apply decodeEntities fix)",
+      "wake": [
+        "qa"
+      ]
+    }
+  ],
+  "executed": [
+    {
+      "action": "wakeAgent",
+      "agent": "availability",
+      "ok": true,
+      "note": "اتوزعت المهمة على مراقب التوفر واتضافت للطابور"
+    },
+    {
+      "action": "wakeAgent",
+      "agent": "qa",
+      "ok": true,
+      "note": "اتوزعت المهمة على مراقب الجودة واتضافت للطابور"
+    }
+  ]
+}
