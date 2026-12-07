@@ -79,12 +79,12 @@ export class SafqaHubBridge {
     return { ok: res.ok && !data?.error, status: res.status, data };
   }
 
-  /** Post a concise report to Safqa Hub's Agents Room or Board if a token is configured. */
+  /** Post a concise report to Safqa Hub's Agents Room or Content Drafts if a token is configured. */
   async reportToHub({ title, summary, severity = 'info' }) {
     if (!this.hasToken) return { ok: false, skipped: true, reason: 'dry-run (no SAFQA_MCP_TOKEN)' };
-    const text = `${severity === 'warn' ? '⚠️' : '🤖'} [Safqa Nexus] ${title}\n${summary}`.slice(0, 1200);
-    const chat = await this.callMcpTool('team_chat', { action: 'send', text });
+    const message = `${severity === 'warn' ? '⚠️' : '🤖'} [Safqa Nexus] ${title}\n${summary}`.slice(0, 1200);
+    const chat = await this.callMcpTool('team_chat', { action: 'send', message });
     if (chat.ok) return chat;
-    return this.callMcpTool('board_task', { agent: 'qa', title: title.slice(0, 100), detail: summary.slice(0, 500) });
+    return this.callMcpTool('content_draft', { kind: 'report', title: title.slice(0, 100), body: summary.slice(0, 800) });
   }
 }
