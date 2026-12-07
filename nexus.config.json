@@ -18,10 +18,10 @@
   "arena": {
     "contestants": [
       {
-        "id": "github-deepseek",
+        "id": "github-llama",
         "provider": "github",
         "baseUrl": "https://models.github.ai/inference",
-        "model": "deepseek/DeepSeek-R1",
+        "model": "meta/Llama-3.3-70B-Instruct",
         "envKey": "GITHUB_TOKEN"
       },
       {

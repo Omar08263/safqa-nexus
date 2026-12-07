@@ -17,7 +17,7 @@ if (cmd === 'discover') {
 } else if (cmd === 'arena') {
   const prompt = rest.join(' ').trim() || 'Give 3 concise Arabic tips for spotting fake e-commerce discounts in Egypt.';
   const res = await runArena({ prompt });
-  console.log(JSON.stringify({ ok: res.ok, winner: res.winner ? { id: res.winner.id, model: res.winner.model, score: res.winner.score, ms: res.winner.ms } : null, note: res.note }, null, 2));
+  console.log(JSON.stringify({ ok: res.ok, winner: res.winner ? { id: res.winner.id, model: res.winner.model, score: res.winner.score, ms: res.winner.ms } : null, entries: res.entries.map((e) => ({ id: e.id, ok: e.ok, score: e.score, ms: e.ms, error: e.error })), note: res.note }, null, 2));
   if (res.winner) console.log('\n--- WINNER OUTPUT ---\n' + res.winner.text);
   process.exit(res.ok ? 0 : 1);
 } else {
