@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-08T18:00:48.264Z",
+    "score": 91,
+    "status": "optimal",
+    "products": 66934,
+    "offers": 70373,
+    "findings": 1,
+    "acted": 1
+  },
+  {
     "at": "2026-12-08T04:54:59.790Z",
     "score": 91,
     "status": "optimal",
