@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
-  "at": "2026-12-08T18:00:48.264Z",
-  "score": 91,
+  "at": "2026-12-09T04:39:22.128Z",
+  "score": 94,
   "status": "optimal",
   "site": {
     "url": "https://safqaeg.pages.dev",
@@ -9,12 +9,12 @@
     "db": "turso",
     "aiAvailable": true,
     "d1": {
-      "readPct": 707.7,
-      "writePct": 37.2,
+      "readPct": 213,
+      "writePct": 51.4,
       "level": "ok"
     },
-    "products": 66934,
-    "offers": 70373,
+    "products": 70980,
+    "offers": 75130,
     "storesCount": 29,
     "homeBestCount": 9,
     "homeNewestCount": 6,
@@ -29,7 +29,7 @@
       "id": "zero_product_stores",
       "severity": "medium",
       "area": "stores",
-      "detail": "3 store(s) have 0 products: elaraby, azzam, homzmart",
+      "detail": "2 store(s) have 0 products: elaraby, homzmart",
       "wake": [
         "availability"
       ]
