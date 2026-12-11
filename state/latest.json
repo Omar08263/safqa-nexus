@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "at": "2026-12-11T05:42:56.108Z",
+  "at": "2026-12-11T23:12:21.116Z",
   "score": 94,
   "status": "optimal",
   "site": {
@@ -9,12 +9,12 @@
     "db": "turso",
     "aiAvailable": true,
     "d1": {
-      "readPct": 139.8,
-      "writePct": 38.3,
+      "readPct": 655.7,
+      "writePct": 41.6,
       "level": "ok"
     },
-    "products": 78614,
-    "offers": 84032,
+    "products": 78644,
+    "offers": 84064,
     "storesCount": 29,
     "homeBestCount": 9,
     "homeNewestCount": 6,
