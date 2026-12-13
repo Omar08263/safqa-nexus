@@ -1,46 +1,63 @@
 {
   "version": "2.0.0",
-  "at": "2026-12-12T14:32:20.715Z",
-  "score": 94,
-  "status": "optimal",
+  "at": "2026-12-13T06:20:29.399Z",
+  "score": 15,
+  "status": "critical",
   "site": {
     "url": "https://safqaeg.pages.dev",
-    "apiOk": true,
-    "db": "turso",
-    "aiAvailable": true,
-    "d1": {
-      "readPct": 588.6,
-      "writePct": 41.5,
-      "level": "ok"
-    },
-    "products": 80143,
-    "offers": 85916,
-    "storesCount": 29,
-    "homeBestCount": 9,
-    "homeNewestCount": 6,
-    "homeMaxDiscount": 78
+    "apiOk": false,
+    "db": "unknown",
+    "aiAvailable": false,
+    "d1": null,
+    "products": 0,
+    "offers": 0,
+    "storesCount": 0,
+    "homeBestCount": 0,
+    "homeNewestCount": 0,
+    "homeMaxDiscount": null
   },
   "hub": {
     "url": "https://safqa-admin.pages.dev/#/hub",
-    "connected": true
+    "connected": false
   },
   "findings": [
     {
-      "id": "zero_product_stores",
-      "severity": "medium",
-      "area": "stores",
-      "detail": "2 store(s) have 0 products: elaraby, homzmart",
+      "id": "api_down",
+      "severity": "critical",
+      "area": "api",
+      "detail": "Safqa Edge API /api/health unreachable or unhealthy",
       "wake": [
+        "perf",
+        "qa"
+      ]
+    },
+    {
+      "id": "catalog_low",
+      "severity": "high",
+      "area": "catalog",
+      "detail": "Catalog products unexpectedly low (0)",
+      "wake": [
+        "hunter",
         "availability"
       ]
+    },
+    {
+      "id": "home_best_empty",
+      "severity": "high",
+      "area": "homepage",
+      "detail": "Homepage best deals count is low (0)",
+      "wake": [
+        "hunter",
+        "auditor"
+      ]
+    },
+    {
+      "id": "hub_disconnected",
+      "severity": "medium",
+      "area": "hub",
+      "detail": "Safqa Hub MCP bridge did not authenticate (check SAFQA_MCP_TOKEN)",
+      "wake": []
     }
   ],
-  "executed": [
-    {
-      "action": "wakeAgent",
-      "agent": "availability",
-      "ok": true,
-      "note": "اتوزعت المهمة على مراقب التوفر واتضافت للطابور"
-    }
-  ]
+  "executed": []
 }
