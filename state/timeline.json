@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-14T13:40:29.445Z",
+    "score": 15,
+    "status": "critical",
+    "products": 0,
+    "offers": 0,
+    "findings": 4,
+    "acted": 0
+  },
+  {
     "at": "2026-12-13T23:39:42.109Z",
     "score": 15,
     "status": "critical",
