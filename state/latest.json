@@ -1,28 +1,28 @@
 {
   "version": "2.0.0",
-  "at": "2026-12-17T12:46:30.000Z",
-  "score": 69,
-  "status": "degraded",
+  "at": "2026-12-17T18:54:37.437Z",
+  "score": 94,
+  "status": "optimal",
   "site": {
     "url": "https://safqaeg.pages.dev",
     "apiOk": true,
     "db": "d1",
     "aiAvailable": true,
     "d1": {
-      "readPct": 62,
-      "writePct": 32.8,
+      "readPct": 67,
+      "writePct": 33.1,
       "level": "warn"
     },
-    "products": 86246,
-    "offers": 95322,
+    "products": 85893,
+    "offers": 31290,
     "storesCount": 28,
-    "homeBestCount": 0,
-    "homeNewestCount": 0,
-    "homeMaxDiscount": null
+    "homeBestCount": 9,
+    "homeNewestCount": 6,
+    "homeMaxDiscount": 89.9
   },
   "hub": {
     "url": "https://safqa-admin.pages.dev/#/hub",
-    "connected": false
+    "connected": true
   },
   "findings": [
     {
@@ -33,24 +33,14 @@
       "wake": [
         "availability"
       ]
-    },
-    {
-      "id": "home_best_empty",
-      "severity": "high",
-      "area": "homepage",
-      "detail": "Homepage best deals count is low (0)",
-      "wake": [
-        "hunter",
-        "auditor"
-      ]
-    },
-    {
-      "id": "hub_disconnected",
-      "severity": "medium",
-      "area": "hub",
-      "detail": "Safqa Hub MCP bridge did not authenticate (check SAFQA_MCP_TOKEN)",
-      "wake": []
     }
   ],
-  "executed": []
+  "executed": [
+    {
+      "action": "wakeAgent",
+      "agent": "availability",
+      "ok": true,
+      "note": "اتوزعت المهمة على مراقب التوفر واتضافت للطابور"
+    }
+  ]
 }
