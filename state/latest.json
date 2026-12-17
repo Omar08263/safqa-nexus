@@ -1,17 +1,21 @@
 {
   "version": "2.0.0",
-  "at": "2026-12-17T05:37:10.655Z",
-  "score": 15,
-  "status": "critical",
+  "at": "2026-12-17T12:46:30.000Z",
+  "score": 69,
+  "status": "degraded",
   "site": {
     "url": "https://safqaeg.pages.dev",
-    "apiOk": false,
-    "db": "unknown",
-    "aiAvailable": false,
-    "d1": null,
-    "products": 0,
-    "offers": 0,
-    "storesCount": 0,
+    "apiOk": true,
+    "db": "d1",
+    "aiAvailable": true,
+    "d1": {
+      "readPct": 62,
+      "writePct": 32.8,
+      "level": "warn"
+    },
+    "products": 86246,
+    "offers": 95322,
+    "storesCount": 28,
     "homeBestCount": 0,
     "homeNewestCount": 0,
     "homeMaxDiscount": null
@@ -22,22 +26,11 @@
   },
   "findings": [
     {
-      "id": "api_down",
-      "severity": "critical",
-      "area": "api",
-      "detail": "Safqa Edge API /api/health unreachable or unhealthy",
+      "id": "zero_product_stores",
+      "severity": "medium",
+      "area": "stores",
+      "detail": "2 store(s) have 0 products: elaraby, homzmart",
       "wake": [
-        "perf",
-        "qa"
-      ]
-    },
-    {
-      "id": "catalog_low",
-      "severity": "high",
-      "area": "catalog",
-      "detail": "Catalog products unexpectedly low (0)",
-      "wake": [
-        "hunter",
         "availability"
       ]
     },
