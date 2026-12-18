@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "at": "2026-12-18T12:25:21.155Z",
+  "at": "2026-12-18T18:44:28.161Z",
   "score": 94,
   "status": "optimal",
   "site": {
@@ -9,7 +9,7 @@
     "db": "d1",
     "aiAvailable": true,
     "d1": {
-      "readPct": 42.5,
+      "readPct": 43.4,
       "writePct": 40.9,
       "level": "ok"
     },
