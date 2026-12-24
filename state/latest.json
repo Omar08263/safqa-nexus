@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "at": "2026-12-24T00:07:34.406Z",
+  "at": "2026-12-24T08:37:54.324Z",
   "score": 97,
   "status": "optimal",
   "site": {
@@ -9,16 +9,16 @@
     "db": "d1",
     "aiAvailable": true,
     "d1": {
-      "readPct": 4.2,
-      "writePct": 0.2,
+      "readPct": 23.6,
+      "writePct": 9.5,
       "level": "ok"
     },
-    "products": 91155,
-    "offers": 37772,
+    "products": 91498,
+    "offers": 38140,
     "storesCount": 28,
     "homeBestCount": 9,
     "homeNewestCount": 6,
-    "homeMaxDiscount": 89.9
+    "homeMaxDiscount": 83.7
   },
   "hub": {
     "url": "https://safqa-admin.pages.dev/#/hub",
