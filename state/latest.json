@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "at": "2026-12-31T02:23:13.681Z",
+  "at": "2026-12-31T12:05:15.457Z",
   "score": 97,
   "status": "optimal",
   "site": {
@@ -9,12 +9,12 @@
     "db": "d1",
     "aiAvailable": true,
     "d1": {
-      "readPct": 5.2,
-      "writePct": 2.3,
+      "readPct": 15.6,
+      "writePct": 34.9,
       "level": "ok"
     },
-    "products": 100038,
-    "offers": 49525,
+    "products": 100853,
+    "offers": 50490,
     "storesCount": 28,
     "homeBestCount": 9,
     "homeNewestCount": 6,
