@@ -1,5 +1,14 @@
 [
   {
+    "at": "2027-01-01T12:29:07.377Z",
+    "score": 97,
+    "status": "optimal",
+    "products": 101722,
+    "offers": 51574,
+    "findings": 1,
+    "acted": 1
+  },
+  {
     "at": "2027-01-01T02:35:29.099Z",
     "score": 97,
     "status": "optimal",
@@ -523,15 +532,6 @@
   },
   {
     "at": "2026-12-15T11:18:54.074Z",
-    "score": 15,
-    "status": "critical",
-    "products": 0,
-    "offers": 0,
-    "findings": 4,
-    "acted": 0
-  },
-  {
-    "at": "2026-12-14T13:40:29.445Z",
     "score": 15,
     "status": "critical",
     "products": 0,
