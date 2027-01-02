@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "at": "2027-01-02T11:15:35.394Z",
+  "at": "2027-01-02T18:08:53.054Z",
   "score": 97,
   "status": "optimal",
   "site": {
@@ -9,8 +9,8 @@
     "db": "d1",
     "aiAvailable": true,
     "d1": {
-      "readPct": 12.3,
-      "writePct": 40.2,
+      "readPct": 16.9,
+      "writePct": 40.8,
       "level": "ok"
     },
     "products": 103155,
